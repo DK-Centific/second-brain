@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home</title>
+  <meta name="description" content="Launcher for the internal tools we have built." />
+  <meta name="theme-color" content="#1E1F22" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/app/favicon-32.png" />
+  <link rel="apple-touch-icon" href="icons/app/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Home" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <main class="stage" id="stage" aria-label="Apps">
+    <ul class="stack" id="stack" role="list"></ul>
+  </main>
+
+  <footer class="chrome">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 18 10.5 7l3.6 6.1L16 10l4 8z" fill="currentColor"/></svg>
+      </span>
+      <div>
+        <h1>Home</h1>
+        <p id="appRoll">Roster App · Atlas · Lotus · Sesame · Twilight · DC Hub · Vendor Portal · DRC Readiness · Verdi QC</p>
+      </div>
+    </div>
+    <p class="hint" id="hint">Click a card to see what it does, click it again or press Open app to launch. Hold and drag to reorder. <kbd>←</kbd><kbd>→</kbd> to browse, <kbd>⌥</kbd>+<kbd>←</kbd><kbd>→</kbd> to move, <kbd>Esc</kbd> to put back.</p>
+  </footer>
+
+  <div class="panel" id="toolPanel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" aria-describedby="panelHeadline" aria-hidden="true">
+    <button type="button" class="panel-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <span class="panel-flag">Flagship</span>
+    <div class="panel-head">
+      <span class="panel-icon" aria-hidden="true"></span>
+      <h2 class="panel-title" id="panelTitle"></h2>
+    </div>
+    <p class="panel-headline" id="panelHeadline"></p>
+    <p class="panel-desc"></p>
+    <div class="panel-value-wrap">
+      <h3 class="panel-value-title">Value</h3>
+      <ul class="panel-value"></ul>
+    </div>
+    <div class="panel-actions">
+      <button type="button" class="panel-open">
+        <span>Open app</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="panel-tip">or click the card again</span>
+    </div>
+  </div>
+
+  <div class="opener" id="opener" aria-hidden="true">
+    <div class="opener-content">
+      <span class="opener-icon"></span>
+      <span class="opener-name"></span>
+    </div>
+  </div>
+
+  <section class="appview" id="appview" hidden aria-label="Open app">
+    <iframe id="appframe" title="App"
+      allow="fullscreen; clipboard-read; clipboard-write; camera; microphone; geolocation"
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="appbar-zone" id="appbarZone" aria-hidden="true"></div>
+    <nav class="appbar" id="appbar" aria-label="App controls">
+      <button type="button" data-act="home" class="pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" data-act="reload" class="pill icon-only" aria-label="Reload app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95M19 5v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" data-act="newtab" class="pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>New tab</span>
+      </button>
+      <button type="button" data-act="close" class="pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Close</span>
+      </button>
+    </nav>
+  </section>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <script src="config.js"></script>
+  <script src="tools.config.js"></script>
+  <script src="scenes.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Installable app: register the offline-capable service worker.
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  </script>
+</body>
+</html>
