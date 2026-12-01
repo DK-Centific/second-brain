@@ -69,13 +69,13 @@ window.TOOLS_CONFIG = {
     value: ["Automated quality checks", "Clear vendor status", "Less back-and-forth email"],
   },
 
-  "DRC Readiness": {
-    title: "DRC Daily Readiness",
-    headline: "Daily readiness checklist for the data-collection center.",
+  Orbit: {
+    title: "Orbit App",
+    headline: "Moderator and QA app for field data collection.",
     description:
-      "A daily checklist for equipment check-in and check-out and the day's setup tasks, " +
-      "so every session starts on time with the right kit.",
-    value: ["Fewer delays from missing equipment", "Clear daily accountability"],
+      "Guides moderators through each collection session and gives leads a review screen to check quality, " +
+      "so sessions run the same way every time and problems are caught the same day.",
+    value: ["Consistent sessions across moderators", "Same-day quality checks", "Less manual follow-up"],
   },
 
   "Verdi QC": {
@@ -87,7 +87,16 @@ window.TOOLS_CONFIG = {
     value: ["Hours of manual merging saved", "Errors caught early", "Consistent intake"],
   },
 
-  // Not in the tile descriptions spec yet: placeholder wording, edit freely.
+  Kilo: {
+    title: "Kilo App",
+    headline: "Moderator and admin app for the Kilo project.",
+    description:
+      "Gives Kilo moderators their schedule, session checklist and feedback in one place, " +
+      "and gives admins a live view of how collection is going.",
+    value: ["One place for schedule and checklist", "Live progress for admins", "Fewer missed steps"],
+  },
+
+  // Not in the tile descriptions spec yet (also Orbit and Kilo above): placeholder wording, edit freely.
   "DC Hub": {
     title: "DC Hub",
     headline: "The data-collection team's shared files.",
