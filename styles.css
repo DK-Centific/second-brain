@@ -64,6 +64,7 @@ body {
   inset: 0;
   z-index: 1;
   background: url("images/centific-logo-bg.png") center / min(88vh, 88vw) no-repeat;
+  filter: brightness(0) invert(1); /* the magenta file, drawn white */
   opacity: 0.1;
   pointer-events: none;
 }
