@@ -118,7 +118,9 @@
     }
 
     // Artwork: your own photo if config gives one, otherwise a painted scene.
-    if (s.image) {
+    if (s.scene === "blank") {
+      // Plain placeholder: no artwork, just the tile colour (styles.css .scene-blank).
+    } else if (s.image) {
       const img = document.createElement("img");
       img.className = "art";
       img.src = s.image;

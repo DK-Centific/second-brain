@@ -18,7 +18,8 @@
  *       openIn – per-slide override of the top-level openIn below
  *
  *   Placeholder slide (a future link):
- *     { image: "images/glacier.jpg" }
+ *     { scene: "blank" }            plain colour tile
+ *     { image: "images/glacier.jpg" } photo tile
  *     Give it a name + url + icon later to turn it into an app slide.
  */
 window.HOME_CONFIG = {
@@ -28,11 +29,6 @@ window.HOME_CONFIG = {
   openIn: "frame",
 
   slides: [
-    { image: "images/alpine.jpg" },
-    { image: "images/lake.jpg" },
-    { image: "images/cliff.jpg" },
-    { image: "images/glacier.jpg" },
-
     // The live apps sit in the middle of the stack, where the eye lands, in this order.
     // `color` is the app's accent, `base` its background; the photo is toned to match.
     // Panel wording (headline, description, value, flagship) lives in tools.config.js.
@@ -63,8 +59,9 @@ window.HOME_CONFIG = {
       liveUrl: "https://centific-dc.github.io/Atals-App/",
       image: "images/night.jpg",       color: "#00E5FF", base: "#1A1C1E" },
 
-    { image: "images/meadow.jpg" },
-    { image: "images/tree.jpg" },
-    { image: "images/purple-lake.jpg" },
+    // Plain tiles behind the apps: no photo, just a quiet colour (scene "blank").
+    { scene: "blank" },
+    { scene: "blank" },
+    { scene: "blank" },
   ],
 };

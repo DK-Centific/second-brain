@@ -706,6 +706,9 @@ kbd {
 .scene-sesame   { background: radial-gradient(80% 50% at 60% 25%, rgba(255, 238, 200, .5), transparent 70%), linear-gradient(180deg, #e7d6b6 0%, #d5b17c 40%, #a87339 68%, #6a4219 100%); --icon-ink: #8a5a1f; }
 .scene-twilight { background: radial-gradient(60% 40% at 72% 16%, rgba(255, 200, 150, .35), transparent 70%), linear-gradient(180deg, #2a2559 0%, #4a3a7d 35%, #9a5a7a 62%, #e08a5e 85%, #3a2440 100%); --icon-ink: #3a2f74; }
 
+.scene-blank    { background: linear-gradient(180deg, #2B2D32 0%, #232428 100%); }
+.scene-blank::after { background: linear-gradient(100deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 14%); }
+
 /* ---------- Reduced motion: no drift, no travel, state still visible ---------- */
 @media (prefers-reduced-motion: reduce) {
   .backdrop::after { animation: none; }
