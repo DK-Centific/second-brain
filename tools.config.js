@@ -17,10 +17,10 @@ window.TOOLS_CONFIG = {
     headline: "Our internal time tracker.",
     description:
       "A simple browser extension where the team logs their weekly internal hours in a few clicks. " +
-      "It shows leadership where internal time is going, alongside the project hours reported in Summ8, without chasing spreadsheets.",
+      "It shows leadership where internal time is going, alongside the project hours reported in the Samay Portal, without chasing spreadsheets.",
     value: [
       "Replaces the manual hours spreadsheet",
-      "One place for internal time across US, China and Malaysia teams",
+      "One place for internal time across US and APAC teams",
       "Ready-made data for staffing and cost reviews",
     ],
   },
