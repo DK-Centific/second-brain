@@ -36,6 +36,56 @@
   };
   try { Object.defineProperty(window, 'localStorage', { value: new MemStorage(), configurable: true }); } catch (e) {}
 
+  /* ---------- Two views: the Admin app and the Checklist app (moderators) ---------- */
+  function currentView() {
+    var v = new URLSearchParams(location.search).get('view');
+    try {
+      if (v === 'checklist' || v === 'admin') sessionStorage.setItem(KEY + '-view', v);
+      return sessionStorage.getItem(KEY + '-view') || 'admin';
+    } catch (e) { return v === 'checklist' ? 'checklist' : 'admin'; }
+  }
+  var VIEW = currentView();
+  function addSwitcher() {
+    if (document.getElementById('demoViewSwitch')) return;
+    var bar = document.createElement('div');
+    bar.id = 'demoViewSwitch';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Demo view');
+    bar.innerHTML =
+      '<span class="dvs-tag">Demo</span>' +
+      '<button type="button" data-v="admin">Admin app</button>' +
+      '<button type="button" data-v="checklist">Checklist app</button>';
+    var css = document.createElement('style');
+    css.textContent =
+      '#demoViewSwitch{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;display:flex;align-items:center;gap:4px;' +
+      'padding:4px;border-radius:999px;background:rgba(20,21,24,.88);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 30px -8px rgba(0,0,0,.6);' +
+      '-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font:600 13px/1 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif}' +
+      '#demoViewSwitch .dvs-tag{padding:0 8px 0 10px;color:#E6C35C;letter-spacing:.12em;text-transform:uppercase;font-size:10px}' +
+      '#demoViewSwitch button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;color:#C9CCD1;transition:background-color .15s ease,color .15s ease}' +
+      '#demoViewSwitch button[aria-pressed="true"]{background:#F2F2F2;color:#1E1F22}' +
+      '#demoViewSwitch button:not([aria-pressed="true"]):hover{background:rgba(255,255,255,.1);color:#fff}' +
+      '#demoViewSwitch button:focus-visible{outline:2px solid #E6C35C;outline-offset:2px}' +
+      '@media (prefers-reduced-motion: reduce){#demoViewSwitch button{transition:none}}';
+    document.head.appendChild(css);
+    bar.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.v === VIEW));
+      b.addEventListener('click', function () {
+        if (b.dataset.v === VIEW) return;
+        // Sign out of the old view: drop the app's per-tab session, keep only the demo flags.
+        try {
+          Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf(KEY) !== 0) sessionStorage.removeItem(k); });
+          sessionStorage.setItem(KEY + '-view', b.dataset.v);
+        } catch (e) {}
+        var u = new URL(location.href);
+        u.searchParams.set('demo', '1');
+        u.searchParams.set('view', b.dataset.v);
+        u.hash = '';
+        location.replace(u.toString());
+      });
+    });
+    document.body.appendChild(bar);
+  }
+
   /* ---------- Sample data ---------- */
   var seed = 20260601;
   function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
@@ -51,7 +101,7 @@
   ];
   var moderators = MOD_NAMES.map(function (n, i) {
     return {
-      orbitLoginId: n[0] + '-Orbit' + (i + 1),
+      orbitLoginId: n[0] + '-Twilight' + (i + 1),
       firstName: n[0], lastName: n[1],
       phoneNumber: '(425) 555-01' + pad(i + 10),
       centificEmail: n[0].toLowerCase() + '.' + n[1].toLowerCase() + '@example.com',
@@ -123,6 +173,11 @@
   };
   function flowId(url) { var m = /workflows\/([0-9a-f]{32})/i.exec(url); return m ? m[1].toLowerCase() : ''; }
   function answer(url) {
+    if (flowId(url) === '18e20403ab9b4c7a98980743fec5fb13') {
+      // Moderator password sign-in (Checklist app view): the demo moderator, no password check.
+      var m = moderators[0];
+      return new Response(JSON.stringify({ ok: true, mustChangePassword: false, profile: m }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    }
     var f = FLOWS[flowId(url)];
     return new Response(JSON.stringify({ value: f ? f() : [] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
   }
@@ -135,6 +190,10 @@
   var realFetch = window.fetch.bind(window);
   window.fetch = function (input, init) {
     var url = String((input && input.url) || input || '');
+    if (/nominatim\.openstreetmap\.org/i.test(url)) {
+      // Sample addresses aren't real: no map lookups.
+      return Promise.resolve(new Response('[]', { status: 200, headers: { 'Content-Type': 'application/json' } }));
+    }
     if (/script\.google(usercontent)?\.com|docs\.google\.com/i.test(url)) {
       return Promise.resolve(new Response(JSON.stringify(production1()), { status: 200, headers: { 'Content-Type': 'application/json' } }));
     }
@@ -153,8 +212,19 @@
     var input = document.getElementById('loginUsername');
     if (!input || typeof window.doLogin !== 'function') return setTimeout(autoLogin, 50);
     // The Wrap deck reads the live feeds on its own page, so the demo never opens it.
-    try { localStorage.setItem('twilight_wrap_seen_admin-twilight', String(Date.now())); } catch (e) {}
-    input.value = 'Admin-Twilight';
+    try {
+      localStorage.setItem('twilight_wrap_seen_admin-twilight', String(Date.now()));
+      localStorage.setItem('twilight_wrap_seen_' + moderators[0].orbitLoginId.toLowerCase(), String(Date.now()));
+    } catch (e) {}
+    addSwitcher();
+    if (VIEW === 'checklist') {
+      // Checklist app: sign in as a demo moderator (the password is not checked in the demo).
+      input.value = moderators[0].orbitLoginId;
+      var pw = document.getElementById('loginPassword');
+      if (pw) pw.value = 'demo';
+    } else {
+      input.value = 'Admin-Twilight';
+    }
     window.doLogin();
     refreshOverview(0);
   }
