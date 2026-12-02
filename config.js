@@ -46,14 +46,12 @@ window.HOME_CONFIG = {
       image: "images/night.jpg",       color: "#00E5FF", base: "#1A1C1E" },
     { name: "Lotus",    url: "https://centific-dc.github.io/Onsite-Tracker/#/", icon: "icons/lotus.png",
       image: "images/misty-hills.jpg", color: "#3C4043", base: "#F2F3F0", theme: "light" },
-    { name: "Sesame",   url: "https://sesame-tracker-web.onrender.com/",        icon: "icons/sesame.png",
+    { name: "Sesame",   url: "demos/sesame/?demo=1#/production",        icon: "icons/sesame.png",
+      liveUrl: "https://sesame-tracker-web.onrender.com/",
       image: "images/aerial-sea.jpg",  color: "#17C4B9", base: "#0F0F0E" },
     { name: "Twilight", url: "https://centific-dc.github.io/Twilight-Tracker/", icon: "icons/twilight.png",
       image: "images/dunes.jpg",       color: "#E8C24A", base: "#1A1C1E" },
 
-    // SharePoint refuses to load inside other pages, so DC Hub always opens in a new tab.
-    { name: "DC Hub",   url: "https://digitaltechedge.sharepoint.com/sites/DataCollectionUSHUB/Shared%20Documents/Forms/AllItems.aspx?viewid=93e612a3%2D9378%2D40e3%2Dbcd6%2Ddfbf0a60e60d&p=true&ct=1776973102591&or=Teams%2DHL&LOF=1",
-      icon: "icons/sharepoint.svg", image: "images/fog.jpg", color: "#37C6D0", base: "#036C70", openIn: "new-tab" },
     { name: "Vendor Portal", url: "https://asr-vendor-portal.onrender.com/", icon: "vendor",
       image: "images/clouds.jpg",      color: "#5B8DEF", base: "#141A26" },
     { name: "Orbit",         url: "demos/orbit/?demo=1", icon: "orbit",

@@ -96,11 +96,4 @@ window.TOOLS_CONFIG = {
     value: ["One place for schedule and checklist", "Live progress for admins", "Fewer missed steps"],
   },
 
-  // Not in the tile descriptions spec yet (also Orbit and Kilo above): placeholder wording, edit freely.
-  "DC Hub": {
-    title: "DC Hub",
-    headline: "The data-collection team's shared files.",
-    description: "The US data-collection hub on SharePoint, where the team keeps its shared documents.",
-    value: [],
-  },
 };
