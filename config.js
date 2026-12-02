@@ -51,7 +51,8 @@ window.HOME_CONFIG = {
     { name: "Sesame",   url: "demos/sesame/?demo=1#/production",        icon: "icons/sesame.png",
       liveUrl: "https://sesame-tracker-web.onrender.com/",
       image: "images/aerial-sea.jpg",  color: "#17C4B9", base: "#0F0F0E" },
-    { name: "Twilight", url: "https://centific-dc.github.io/Twilight-Tracker/", icon: "icons/twilight.png",
+    { name: "Twilight", url: "demos/twilight/?demo=1", icon: "icons/twilight.png",
+      liveUrl: "https://centific-dc.github.io/Twilight-Tracker/",
       image: "images/dunes.jpg",       color: "#E8C24A", base: "#1A1C1E" },
 
     { name: "Vendor Portal", url: "https://asr-vendor-portal.onrender.com/", icon: "vendor",
