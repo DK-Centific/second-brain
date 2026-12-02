@@ -263,7 +263,7 @@ body {
   box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.5);
 }
 /* The "Open" pill drops below the badge on the flagship card. */
-.card.is-flagship .go { top: calc(7% + 30px); }
+
 
 /* App label. Front cards cover the left of each card, so the label lives in
    the right-hand strip that stays visible in the stack. */
@@ -299,10 +299,13 @@ body {
   font-size: clamp(13px, 1.25vw, 19px);
   letter-spacing: -0.01em;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Long names (Vendor Management) wrap onto a second line inside the visible strip. */
+  line-height: 1.15;
+  max-width: 7.5em;
+  text-wrap: balance;
 }
+/* Front cards cover the left of each card, so a long name gets smaller type to stay in view. */
+.name.is-long { font-size: clamp(11px, 0.95vw, 15px); }
 
 /* "Open" affordance, only on the pulled-out card */
 .go {
@@ -400,7 +403,7 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.panel.is-flagship .panel-flag { display: block; }
+/* The Flagship pill is off (gold edge only); set display: block to bring it back. */
 
 .panel-head {
   display: flex;

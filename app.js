@@ -9,7 +9,8 @@
 
   // A slide's identity survives config edits: its name, else its photo/link.
   const slideKey = (s) => s.name || s.image || s.url || s.scene || "";
-  const ORDER_KEY = "home-launcher:order";
+  // v2 (2026-12-02): new default order, so earlier drag-arranged orders start fresh.
+  const ORDER_KEY = "home-launcher:order:v2";
 
   // Apply the order the user arranged by dragging (kept in this browser only).
   function applySavedOrder(list) {
@@ -109,11 +110,10 @@
       }
       card.classList.toggle("is-flagship", isFlagship(s));
       card.innerHTML = `
-        ${isFlagship(s) ? '<span class="flag" aria-hidden="true">Flagship</span>' : ""}
         <span class="go" aria-hidden="true">Open ↗</span>
         <span class="label">
           <span class="icon" aria-hidden="true">${iconMarkup(s.icon, s.name)}</span>
-          <span class="name">${escapeHtml(s.name)}</span>
+          <span class="name${s.name.length > 12 ? " is-long" : ""}">${escapeHtml(s.name)}</span>
         </span>`;
     }
 

@@ -60,8 +60,8 @@ window.TOOLS_CONFIG = {
     value: ["Accurate onsite hours", "Less paperwork", "Easy shift visibility for leads"],
   },
 
-  "Vendor Portal": {
-    title: "Vendor Portal",
+  "Vendor Management": {
+    title: "Vendor Management",
     headline: "One portal for vendor audio deliveries.",
     description:
       "Vendors upload their audio files, the system checks them automatically, " +
@@ -78,14 +78,6 @@ window.TOOLS_CONFIG = {
     value: ["Consistent sessions across moderators", "Same-day quality checks", "Less manual follow-up"],
   },
 
-  "Verdi QC": {
-    title: "Verdi Merge Auto QC",
-    headline: "Automatic merge and quality check for agency submissions.",
-    description:
-      "Combines spreadsheets sent by outside agencies into one clean file " +
-      "and runs an automatic quality pass before the data moves on.",
-    value: ["Hours of manual merging saved", "Errors caught early", "Consistent intake"],
-  },
 
   Kilo: {
     title: "Kilo App",
