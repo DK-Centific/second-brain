@@ -207,6 +207,9 @@ body {
     linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.45) 100%);
 }
 
+/* Tiles without an app or link: faint, so the apps lead. */
+.card:not(.is-app) { opacity: 0.15; }
+
 .card:active { transform: scale(0.985); }
 
 @media (hover: hover) and (pointer: fine) {

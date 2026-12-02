@@ -29,6 +29,12 @@ window.HOME_CONFIG = {
   openIn: "frame",
 
   slides: [
+    // Tiles without an app are placeholders, shown at 15% opacity (styles.css).
+    { image: "images/alpine.jpg" },
+    { image: "images/lake.jpg" },
+    { image: "images/cliff.jpg" },
+    { image: "images/glacier.jpg" },
+
     // The live apps sit in the middle of the stack, where the eye lands, in this order.
     // `color` is the app's accent, `base` its background; the photo is toned to match.
     // Panel wording (headline, description, value, flagship) lives in tools.config.js.
@@ -59,9 +65,8 @@ window.HOME_CONFIG = {
       liveUrl: "https://centific-dc.github.io/Atals-App/",
       image: "images/night.jpg",       color: "#00E5FF", base: "#1A1C1E" },
 
-    // Plain tiles behind the apps: no photo, just a quiet colour (scene "blank").
-    { scene: "blank" },
-    { scene: "blank" },
-    { scene: "blank" },
+    { image: "images/meadow.jpg" },
+    { image: "images/tree.jpg" },
+    { image: "images/purple-lake.jpg" },
   ],
 };
