@@ -33,11 +33,14 @@ window.HOME_CONFIG = {
     { image: "images/cliff.jpg" },
     { image: "images/glacier.jpg" },
 
+    // Presentation demos: where a card opens a demo (sample data, no sign-in), `liveUrl` keeps the
+    // real app's address. Put it back in `url` to point the card at the live app again.
     // The live apps sit in the middle of the stack, where the eye lands.
     // `color` is the app's accent, `base` its background; the photo is toned to match.
     // Panel wording (headline, description, value, flagship) lives in tools.config.js.
     // Roster App is the flagship: first app in the stack, marked in gold.
     { name: "Roster App", url: "https://dk-centific.github.io/roster-app-1.6.19-downloads/demo/", icon: "roster",
+      liveUrl: "https://dk-centific.github.io/roster-app-1.6.19-downloads/#download",
       image: "images/violet-sunset.jpg", color: "#D4AF37", base: "#1E1F22" },
     { name: "Atlas",    url: "https://centific-dc.github.io/Atals-App/",        icon: "icons/atlas.png",
       image: "images/night.jpg",       color: "#00E5FF", base: "#1A1C1E" },
@@ -53,11 +56,13 @@ window.HOME_CONFIG = {
       icon: "icons/sharepoint.svg", image: "images/fog.jpg", color: "#37C6D0", base: "#036C70", openIn: "new-tab" },
     { name: "Vendor Portal", url: "https://asr-vendor-portal.onrender.com/", icon: "vendor",
       image: "images/clouds.jpg",      color: "#5B8DEF", base: "#141A26" },
-    { name: "Orbit",         url: "https://dk-centific.github.io/Orbit-Tracker/", icon: "orbit",
+    { name: "Orbit",         url: "demos/orbit/?demo=1", icon: "orbit",
+      liveUrl: "https://dk-centific.github.io/Orbit-Tracker/",
       image: "images/shore.jpg",       color: "#7AA2FF", base: "#141A26" },
     { name: "Verdi QC",      url: "https://verdi-merge-auto-qc.onrender.com/", icon: "verdi",
       image: "images/meadow.jpg",      color: "#B48CF2", base: "#1B1626" },
-    { name: "Kilo",          url: "https://dk-centific.github.io/Kilo-Checklist/", icon: "kilo",
+    { name: "Kilo",          url: "demos/kilo/?demo=1", icon: "kilo",
+      liveUrl: "https://dk-centific.github.io/Kilo-Checklist/",
       image: "images/aurora.jpg",      color: "#EF43B3", base: "#1F1420" },
     { image: "images/tree.jpg" },
     { image: "images/purple-lake.jpg" },
