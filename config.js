@@ -37,7 +37,7 @@ window.HOME_CONFIG = {
     // `color` is the app's accent, `base` its background; the photo is toned to match.
     // Panel wording (headline, description, value, flagship) lives in tools.config.js.
     // Roster App is the flagship: first app in the stack, marked in gold.
-    { name: "Roster App", url: "https://dk-centific.github.io/roster-app-1.6.19-downloads/#download", icon: "roster",
+    { name: "Roster App", url: "https://dk-centific.github.io/roster-app-1.6.19-downloads/demo/", icon: "roster",
       image: "images/violet-sunset.jpg", color: "#D4AF37", base: "#1E1F22" },
     { name: "Atlas",    url: "https://centific-dc.github.io/Atals-App/",        icon: "icons/atlas.png",
       image: "images/night.jpg",       color: "#00E5FF", base: "#1A1C1E" },
