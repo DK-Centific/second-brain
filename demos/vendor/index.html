@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Centific Vendor Portal</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#F2EBE3" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Centific Portal" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href="/icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png" />
+    <script>
+      try {
+        var theme = localStorage.getItem("audioops-theme");
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+        }
+        var color = document.querySelector('meta[name="theme-color"]');
+        if (color) color.setAttribute("content", theme === "dark" ? "#1E1916" : "#F2EBE3");
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/assets/index-BBrKEX0s.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BiobjTna.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
